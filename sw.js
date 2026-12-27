@@ -1,5 +1,5 @@
 /* Lets the app open without internet. It asks the network first, so updates arrive by themselves. */
-const C = 'talk-8', SHELL = ['./', 'index.html', 'phones.html', 'config.js', 'drive.js', 'lock.js', 'help.html', 'privacy.html', 'manifest.webmanifest', 'theme.css', 'theme.js', 'logo-192.png', 'logo-512.png'];
+const C = 'talk-9', SHELL = ['./', 'index.html', 'phones.html', 'config.js', 'drive.js', 'lock.js', 'help.html', 'privacy.html', 'manifest.webmanifest', 'theme.css', 'theme.js', 'logo-192.png', 'logo-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

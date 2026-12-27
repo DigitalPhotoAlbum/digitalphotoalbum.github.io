@@ -5,5 +5,5 @@ window.TALK = {
   // The email address people can write to for help. Everyone can see it.
   CONTACT: 'ekart.kevin@gmail.com',
   MAX_PHONES: 5,
-  VERSION: '2.7'
+  VERSION: '2.8'
 };

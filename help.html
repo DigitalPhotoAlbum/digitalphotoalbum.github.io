@@ -4,28 +4,31 @@
 <meta charset="utf-8">
 <title>Help – Photos that talk</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap">
+<link rel="icon" href="logo-192.png">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Zilla+Slab:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#E6D9BF;color:#2E261C;font:17px/1.6 'Nunito Sans',system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 'Nunito Sans',system-ui,sans-serif}
 [lang=et] .en,[lang=en] .et{display:none!important}
-header{background:#1F5148;color:#FBF6EA;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-header a{color:inherit;font-weight:700;padding:10px 0}
-button{font:700 16px 'Nunito Sans',sans-serif;min-height:44px;padding:6px 14px;border-radius:8px;border:2px solid #FBF6EA;background:transparent;color:#FBF6EA;cursor:pointer}
+header{background:var(--green);color:var(--white);padding:12px 16px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.home{display:inline-block;padding:8px 0;margin:-10px 0 10px}#theme{width:44px;padding:0;display:grid;place-items:center}
+button{font:700 16px 'Nunito Sans',sans-serif;min-height:44px;padding:6px 14px;border-radius:8px;border:2px solid var(--white);background:transparent;color:var(--white);cursor:pointer}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2E6FD0;outline-offset:2px}
 main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
 h1,summary{font-family:'Zilla Slab',serif}h1{font-size:34px;line-height:1.1;margin:0 0 18px}
-.key{background:#F3D58C;border-radius:8px;padding:16px 18px;margin-bottom:20px}.key strong{font:700 21px/1.3 'Zilla Slab',serif;display:block;margin-bottom:4px}
-details{background:#F6EEDC;border-radius:8px;margin-bottom:10px;padding:0 18px}
+.key{background:var(--gold);color:var(--night);border-radius:8px;padding:16px 18px;margin-bottom:20px}.key strong{font:700 21px/1.3 'Zilla Slab',serif;display:block;margin-bottom:4px}
+details{background:var(--card);border-radius:8px;margin-bottom:10px;padding:0 18px}
 summary{font-size:20px;font-weight:600;line-height:1.3;padding:16px 0;cursor:pointer}
 ol,ul{padding-left:22px;margin:0 0 14px}li{margin-bottom:6px}p{margin:0 0 14px}
-main a{color:#1F5148;font-weight:700;overflow-wrap:anywhere}
+main a{color:var(--link);font-weight:700;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<header><a href="./"><span class="en">← Back to the albums</span><span class="et">← Tagasi albumite juurde</span></a><button id="lang"></button></header>
+<header><a class="brand" href="./"><img src="logo-192.png" alt=""><span>Photos that talk</span></a><button id="theme"></button><button id="lang"></button></header>
 <main>
+<a class="home" href="./"><span class="en">← Back to the albums</span><span class="et">← Tagasi albumite juurde</span></a>
 <h1><span class="en">Help</span><span class="et">Abi</span></h1>
 
 <div class="key en"><strong>Keep the master key safe</strong>One adult chooses a PIN and gets a recovery code. Write the code on paper and <b>put it with your important documents</b>, such as passports and contracts. Don't keep it in Google Drive or as a picture on a shared phone. If both the PIN and the code are lost, the developer can't reset them.</div>
@@ -69,6 +72,7 @@ main a{color:#1F5148;font-weight:700;overflow-wrap:anywhere}
 <script>
 {
 let l='en';try{const s=localStorage.getItem('talk-lang');l=(s===null?/^et/.test(navigator.language):s==='1')?'et':'en'}catch{}
+talkTheme.button(document.getElementById('theme'));
 const b=document.getElementById('lang'),show=()=>{document.documentElement.lang=l;b.textContent=l==='et'?'English':'Eesti';document.title=(l==='et'?'Abi':'Help')+' – Photos that talk'};
 b.onclick=()=>{l=l==='et'?'en':'et';try{localStorage.setItem('talk-lang',l==='et'?1:0)}catch{}show()};show();
 document.getElementById('ver').textContent=TALK.VERSION;

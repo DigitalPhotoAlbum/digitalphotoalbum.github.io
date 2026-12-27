@@ -25,28 +25,29 @@ button:focus-visible,a:focus-visible{outline:3px solid #2E6FD0;outline-offset:2p
 <body>
 <header><b>Photos that talk</b><button id="lang"></button></header>
 <main>
-<section><h1 id="h"></h1><p id="p"></p><div class="note"><strong id="s1"></strong> <span id="s2"></span><br><a href="https://myaccount.google.com/device-activity" target="_blank" rel="noopener" id="s3"></a></div></section>
+<section><h1 id="h"></h1><p id="p"></p><div class="note"><strong id="s1"></strong> <span id="s2"></span><br><a href="https://myaccount.google.com/device-activity" target="_blank" rel="noopener" id="s3"></a></div><a href="help.html" id="help"></a></section>
 <section><button class="go" id="in"></button><p id="msg" role="status"></p><div id="list" hidden><div class="top"><h2 id="lh"></h2><strong id="cnt"></strong></div></div></section>
 </main>
 <script src="config.js"></script>
 <script src="drive.js"></script>
+<script src="lock.js"></script>
 <script src="https://accounts.google.com/gsi/client" async></script>
 <script>
 {
 'use strict';
 const T={h:['Lost a phone? Remove it here.','Telefon kadunud? Eemalda see siin.'],p:['This frees a slot for a new phone. Your photos and stories stay in your Google Drive.','See teeb ruumi uuele telefonile. Sinu fotod ja lood jäävad Google Drive\'i alles.'],s1:['Was it stolen?','Kas see varastati?'],s2:['Also sign it out in your Google account.','Logi see välja ka oma Google\'i kontolt.'],s3:['Open Google device page','Ava Google\'i seadmete leht'],in:['Sign in with the album\'s Google account','Logi sisse albumi Google\'i kontoga'],lh:['Phones','Telefonid'],
 seen:['Last seen','Viimati nähtud'],rem:['Remove','Eemalda'],keep:['Keep','Jäta alles'],yes:['Yes, remove','Jah, eemalda'],full:['All slots are full','Kõik kohad on täis'],of:['in use','kasutusel'],none:['No phones use this account yet. Check that you signed in with the album\'s account:','Seda kontot ei kasuta veel ükski telefon. Kontrolli, kas logisid sisse albumi kontoga:'],gone:['Phone removed.','Telefon eemaldatud.'],
-offline:['No internet connection.','Internetiühendus puudub.'],declined:['Google sign-in was not finished.','Google\'i sisselogimine jäi pooleli.'],scope:['Google Drive permission was not ticked. Try again and tick the box.','Google Drive\'i luba jäi märkimata. Proovi uuesti ja märgi ruut.'],signin:['Please sign in again.','Palun logi uuesti sisse.'],google:['Google Drive did not answer properly. Try again later.','Google Drive ei vastanud korralikult. Proovi hiljem uuesti.'],setup:['Google sign-in is not set up yet.','Google\'i sisselogimine pole veel seadistatud.']};
+offline:['No internet connection.','Internetiühendus puudub.'],declined:['Google sign-in was not finished.','Google\'i sisselogimine jäi pooleli.'],scope:['Google Drive permission was not ticked. Try again and tick the box.','Google Drive\'i luba jäi märkimata. Proovi uuesti ja märgi ruut.'],signin:['Please sign in again.','Palun logi uuesti sisse.'],google:['Google Drive did not answer properly. Try again later.','Google Drive ei vastanud korralikult. Proovi hiljem uuesti.'],pin:['Master key PIN or recovery code','Põhivõtme PIN või taastekood'],bad:['That was not right.','See ei olnud õige.'],wait:['Too many wrong tries. Minutes to wait:','Liiga palju valesid katseid. Oota minuteid:'],help:['Help','Abi'],setup:['Google sign-in is not set up yet.','Google\'i sisselogimine pole veel seadistatud.']};
 let lang=0;try{lang=+(localStorage.getItem('talk-lang')??(/^et/.test(navigator.language)?1:0))}catch{}
-const $=i=>document.getElementById(i),t=k=>T[k][lang],G=makeDrive(TALK);let L=null,ask=null,mail='';
-const words=()=>{document.documentElement.lang=lang?'et':'en';for(const k of['h','p','s1','s2','s3','in','lh'])$(k).textContent=t(k);$('lang').textContent=lang?'English':'Eesti';draw()};
+const $=i=>document.getElementById(i),t=k=>T[k][lang],G=makeDrive(TALK);let L=null,ask=null,mail='',lock=null;
+const words=()=>{document.documentElement.lang=lang?'et':'en';for(const k of['h','p','s1','s2','s3','in','lh','help'])$(k).textContent=t(k);$('lang').textContent=lang?'English':'Eesti';draw()};
 const fail=e=>{console.error(e);$('msg').textContent=t(T[e.code]?e.code:'google')};
 const btn=(x,c,f)=>{const b=document.createElement('button');b.textContent=x;b.className=c;b.onclick=f;return b};
 const draw=()=>{document.querySelectorAll('.ph').forEach(e=>e.remove());$('list').hidden=!L;$('in').hidden=!!L;if(!L)return;$('cnt').textContent=L.length>=TALK.MAX_PHONES?t('full')+` (${L.length}/${TALK.MAX_PHONES})`:`${L.length}/${TALK.MAX_PHONES} ${t('of')}`;if(!L.length)$('msg').textContent=t('none')+' '+mail;
  for(const p of L){const d=document.createElement('div');d.className='ph';d.style.marginTop='10px';const i=document.createElement('div'),a=document.createElement('strong'),s=document.createElement('span');a.textContent=p.name;s.textContent=t('seen')+': '+new Date(p.seen).toLocaleString(lang?'et':'en-GB',{dateStyle:'medium',timeStyle:'short'});i.append(a,s);d.append(i);
-  if(ask===p.id)d.append(btn(t('keep'),'',()=>{ask=null;draw()}),btn(t('yes'),'del',async e=>{e.target.disabled=true;try{await G.erase(p.file);L=L.filter(x=>x!==p);ask=null;$('msg').textContent=t('gone')}catch(x){if(x.code==='signin')L=null;fail(x)}draw()}));else d.append(btn(t('rem'),'',()=>{ask=p.id;draw()}));$('list').append(d)}};
+  if(ask===p.id){if(lock){const l=document.createElement('label'),n=document.createElement('input');l.textContent=t('pin');l.style.cssText='flex:1 1 100%;font-weight:700';n.id='pin';n.autocomplete='off';n.style.cssText='display:block;width:100%;min-height:48px;font:18px sans-serif;padding:8px 12px;border:2px solid #7A6646;border-radius:8px;margin-top:4px';l.append(n);d.append(l)}d.append(btn(t('keep'),'',()=>{ask=null;draw()}),btn(t('yes'),'del',async e=>{if(lock){const v=$('pin').value,w=TalkLock.waitMin();if(w){$('msg').textContent=t('wait')+' '+w;return}e.target.disabled=true;if(!(await TalkLock.isPin(lock,v)||await TalkLock.isCode(lock,v))){TalkLock.wrong();$('msg').textContent=t('bad');draw();return}TalkLock.right()}e.target.disabled=true;try{await G.erase(p.file);L=L.filter(x=>x!==p);ask=null;$('msg').textContent=t('gone')}catch(x){if(x.code==='signin')L=null;fail(x)}draw()}))}else d.append(btn(t('rem'),'',()=>{ask=p.id;draw()}));$('list').append(d)}};
 $('lang').onclick=()=>{lang=lang?0:1;try{localStorage.setItem('talk-lang',lang)}catch{}words()};
-$('in').onclick=async()=>{$('msg').textContent='';if(!TALK.CLIENT_ID){$('msg').textContent=t('setup');return}try{await G.signIn(null,true);mail=await G.email();L=await G.phones();$('msg').textContent=mail;draw()}catch(e){fail(e)}};
+$('in').onclick=async()=>{$('msg').textContent='';if(!TALK.CLIENT_ID){$('msg').textContent=t('setup');return}try{await G.signIn(null,true);mail=await G.email();L=await G.phones();const f=(await G.all()).filter(x=>x.appProperties.k==='lock').sort((a,b)=>b.appProperties.mod-a.appProperties.mod)[0];lock=f?JSON.parse(await(await G.load(f.id)).text()):null;$('msg').textContent=mail;draw()}catch(e){fail(e)}};
 words();
 }
 </script>

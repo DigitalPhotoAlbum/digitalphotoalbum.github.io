@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Help – Photos that talk</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#E6D9BF;color:#2E261C;font:17px/1.6 'Nunito Sans',system-ui,sans-serif}
+[lang=et] .en,[lang=en] .et{display:none!important}
+header{background:#1F5148;color:#FBF6EA;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+header a{color:inherit;font-weight:700;padding:10px 0}
+button{font:700 16px 'Nunito Sans',sans-serif;min-height:44px;padding:6px 14px;border-radius:8px;border:2px solid #FBF6EA;background:transparent;color:#FBF6EA;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #2E6FD0;outline-offset:2px}
+main{max-width:720px;margin:0 auto;padding:28px 20px 60px}
+h1,summary{font-family:'Zilla Slab',serif}h1{font-size:34px;line-height:1.1;margin:0 0 18px}
+.key{background:#F3D58C;border-radius:8px;padding:16px 18px;margin-bottom:20px}.key strong{font:700 21px/1.3 'Zilla Slab',serif;display:block;margin-bottom:4px}
+details{background:#F6EEDC;border-radius:8px;margin-bottom:10px;padding:0 18px}
+summary{font-size:20px;font-weight:600;line-height:1.3;padding:16px 0;cursor:pointer}
+ol,ul{padding-left:22px;margin:0 0 14px}li{margin-bottom:6px}p{margin:0 0 14px}
+main a{color:#1F5148;font-weight:700;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header><a href="./"><span class="en">← Back to the albums</span><span class="et">← Tagasi albumite juurde</span></a><button id="lang"></button></header>
+<main>
+<h1><span class="en">Help</span><span class="et">Abi</span></h1>
+
+<div class="key en"><strong>Keep the master key safe</strong>One adult chooses a PIN and gets a recovery code. Write the code on paper and keep it at home. If both the PIN and the code are lost, nobody can reset them, not even the developer.</div>
+<div class="key et"><strong>Hoia põhivõtit kindlas kohas</strong>Üks täiskasvanu valib PIN-koodi ja saab taastekoodi. Kirjuta kood paberile ja hoia kodus alles. Kui nii PIN kui ka kood kaovad, ei saa neid keegi taastada, ka arendaja mitte.</div>
+
+<details open><summary><span class="en">What needs the master key?</span><span class="et">Milleks on põhivõtit vaja?</span></summary>
+<div class="en"><p><b>Needs the key:</b> deleting, changing titles, dates and names, cropping, changing the order, opening the bin and removing phones.</p><p><b>Doesn't need it:</b> adding photos, videos and stories, listening, and making videos. You can also delete or change something you added on the same phone within the last hour.</p><p>To set it, tap the cloud button on the first screen, then <b>Set the master key</b>.</p><p><b>Forgot the PIN?</b> When the app asks for it, tick <b>I forgot the PIN</b> and type the recovery code.</p><p>The key prevents accidents in this app. Anyone who can open the family's Google Drive itself can still delete files there, so keep that password with an adult.</p></div>
+<div class="et"><p><b>Võtit on vaja:</b> kustutamiseks, pealkirjade, kuupäevade ja nimede muutmiseks, kärpimiseks, järjekorra muutmiseks, prügikasti avamiseks ja telefonide eemaldamiseks.</p><p><b>Võtit pole vaja:</b> fotode, videote ja lugude lisamiseks, kuulamiseks ja video tegemiseks. Samuti saad kustutada või muuta seda, mille lisasid samas telefonis viimase tunni jooksul.</p><p>Võtme määramiseks vajuta avalehel pilve nuppu ja siis <b>Määra põhivõti</b>.</p><p><b>PIN ununes?</b> Kui rakendus seda küsib, märgi <b>Unustasin PIN-koodi</b> ja sisesta taastekood.</p><p>Võti hoiab ära õnnetused selles rakenduses. Kes pääseb pere Google Drive'i, saab faile kustutada ka seal, seega olgu selle parool täiskasvanu käes.</p></div></details>
+
+<details><summary><span class="en">Something was deleted by accident</span><span class="et">Midagi kustutati kogemata</span></summary>
+<div class="en"><ol><li>Tap the cloud button on the first screen.</li><li>Tap <b>Recently deleted</b> and type the master key.</li><li>Tap <b>Put back</b>.</li></ol><p>Deleted things stay there for at least 30 days.</p></div>
+<div class="et"><ol><li>Vajuta avalehel pilve nuppu.</li><li>Vajuta <b>Hiljuti kustutatud</b> ja sisesta põhivõti.</li><li>Vajuta <b>Pane tagasi</b>.</li></ol><p>Kustutatud asjad on seal vähemalt 30 päeva.</p></div></details>
+
+<details><summary><span class="en">Where is my backup?</span><span class="et">Kus on minu varukoopia?</span></summary>
+<div class="en"><p><b>Google Drive:</b> once it is connected, the album is kept in a folder called "Photos that talk" in the family's own Google Drive. Please don't move, rename or delete files in that folder. If you see "not uploaded yet", tap it.</p><p><b>Backup file:</b> tap the cloud button, then <b>Save backup file</b>. You will find it in the phone's Downloads folder, with a name that starts with <b>photos-that-talk</b>. It is a normal zip file: on a computer you can open it and see the photos and voices in folders. Keep a copy on a computer.</p><p><b>To bring a backup file back:</b> tap the cloud button, then <b>Restore from a file</b>. Nothing already on the phone is removed.</p></div>
+<div class="et"><p><b>Google Drive:</b> kui see on ühendatud, hoitakse albumit pere enda Google Drive'is kaustas "Photos that talk". Palun ära selles kaustas faile liiguta, ümber nimeta ega kustuta. Kui näed teadet "veel üles laadimata", vajuta sellele.</p><p><b>Varukoopia fail:</b> vajuta pilve nuppu ja siis <b>Salvesta varukoopia</b>. Leiad selle telefoni allalaadimiste kaustast ja selle nime alguses on <b>photos-that-talk</b>. See on tavaline zip-fail: arvutis saad selle avada ning näed kaustades fotosid ja hääli. Hoia koopiat arvutis.</p><p><b>Varukoopia tagasi toomine:</b> vajuta pilve nuppu ja siis <b>Taasta failist</b>. Telefonis juba olevat ei eemaldata.</p></div></details>
+
+<details><summary><span class="en">Adding a new phone</span><span class="et">Uue telefoni lisamine</span></summary>
+<div class="en"><ol><li>Open the app on the new phone.</li><li>Tap the cloud button, then <b>Connect Google Drive</b>.</li><li>Choose the same Google account the album uses. On a child's phone, an adult should sign in.</li><li>Give the phone a name and wait until everything has arrived.</li></ol><p>One album can be used on up to 5 phones. Every connected phone sees all the albums in that account.</p></div>
+<div class="et"><ol><li>Ava rakendus uues telefonis.</li><li>Vajuta pilve nuppu ja siis <b>Ühenda Google Drive</b>.</li><li>Vali sama Google'i konto, mida album kasutab. Lapse telefonis peaks sisse logima täiskasvanu.</li><li>Anna telefonile nimi ja oota, kuni kõik on kohale jõudnud.</li></ol><p>Üht albumit saab kasutada kuni 5 telefonis. Iga ühendatud telefon näeb kõiki selle konto albumeid.</p></div></details>
+
+<details id="lost"><summary><span class="en">A phone is lost, broken or replaced</span><span class="et">Telefon on kadunud, katki või välja vahetatud</span></summary>
+<div class="en"><ol><li>On any computer or phone, open <a href="phones.html">the page for removing phones</a>.</li><li>Sign in with the album's Google account.</li><li>Press <b>Remove</b> beside the phone and type the master key.</li></ol><p>That frees a place for a new phone. Photos and stories in Google Drive stay. Stories the lost phone had not uploaded yet can't be recovered from here.</p><p>If the phone was stolen, also sign it out in your <a href="https://myaccount.google.com/device-activity" target="_blank" rel="noopener">Google account</a>.</p></div>
+<div class="et"><ol><li>Ava mis tahes arvutis või telefonis <a href="phones.html">telefonide eemaldamise leht</a>.</li><li>Logi sisse albumi Google'i kontoga.</li><li>Vajuta telefoni kõrval <b>Eemalda</b> ja sisesta põhivõti.</li></ol><p>Nii vabaneb koht uuele telefonile. Google Drive'is olevad fotod ja lood jäävad alles. Lugusid, mida kadunud telefon ei jõudnud üles laadida, siit taastada ei saa.</p><p>Kui telefon varastati, logi see välja ka oma <a href="https://myaccount.google.com/device-activity" target="_blank" rel="noopener">Google'i kontolt</a>.</p></div></details>
+
+<details><summary><span class="en">Recording or Google sign-in doesn't work</span><span class="et">Salvestamine või Google'i sisselogimine ei tööta</span></summary>
+<div class="en"><ul><li><b>Microphone:</b> tap the icon beside the web address and allow the microphone for this page.</li><li><b>Brave browser:</b> tap the lion icon and turn Shields off for this page.</li><li><b>Google sign-in:</b> allow pop-up windows, and tick the box for Google Drive when Google asks.</li><li><b>Videos:</b> keep the page open and the screen on while a video is being made.</li><li>If it still fails, try the same thing in Chrome.</li></ul></div>
+<div class="et"><ul><li><b>Mikrofon:</b> vajuta veebiaadressi kõrval olevat ikooni ja luba sellele lehele mikrofon.</li><li><b>Brave'i brauser:</b> vajuta lõvi ikooni ja lülita selle lehe jaoks Shields välja.</li><li><b>Google'i sisselogimine:</b> luba hüpikaknad ja märgi Google'i küsimisel Google Drive'i ruut.</li><li><b>Videod:</b> hoia video tegemise ajal leht avatud ja ekraan sees.</li><li>Kui ikka ei tööta, proovi sama Chrome'is.</li></ul></div></details>
+
+<details id="contact"><summary><span class="en">Contact the developer</span><span class="et">Võta arendajaga ühendust</span></summary>
+<div class="en"><p id="mailEn"></p><p>Please write what you tapped and what happened, your phone model and your browser. A screenshot helps.</p><p><b>Never send your PIN, recovery code or Google password.</b> The developer never asks for them and can't see your photos or hear your stories.</p></div>
+<div class="et"><p id="mailEt"></p><p>Palun kirjuta, mida vajutasid ja mis juhtus, ning lisa telefoni mudel ja brauser. Ekraanipilt aitab.</p><p><b>Ära kunagi saada oma PIN-koodi, taastekoodi ega Google'i parooli.</b> Arendaja ei küsi neid kunagi ega näe sinu fotosid ega kuule sinu lugusid.</p></div>
+<p><span class="en">App version</span><span class="et">Rakenduse versioon</span>: <span id="ver"></span></p></details>
+</main>
+<script src="config.js"></script>
+<script>
+{
+let l='en';try{const s=localStorage.getItem('talk-lang');l=(s===null?/^et/.test(navigator.language):s==='1')?'et':'en'}catch{}
+const b=document.getElementById('lang'),show=()=>{document.documentElement.lang=l;b.textContent=l==='et'?'English':'Eesti';document.title=(l==='et'?'Abi':'Help')+' – Photos that talk'};
+b.onclick=()=>{l=l==='et'?'en':'et';try{localStorage.setItem('talk-lang',l==='et'?1:0)}catch{}show()};show();
+document.getElementById('ver').textContent=TALK.VERSION;
+for(const[i,no]of[['mailEn','A contact address will be added here soon.'],['mailEt','Kontaktaadress lisatakse siia peagi.']]){const p=document.getElementById(i);if(TALK.CONTACT){const a=document.createElement('a');a.href='mailto:'+TALK.CONTACT+'?subject='+encodeURIComponent('Photos that talk '+TALK.VERSION);a.textContent=TALK.CONTACT;p.append(a)}else p.textContent=no}
+const o=location.hash&&document.getElementById(location.hash.slice(1));if(o?.tagName==='DETAILS'){o.open=true;o.scrollIntoView()}
+}
+</script>
+</body>
+</html>

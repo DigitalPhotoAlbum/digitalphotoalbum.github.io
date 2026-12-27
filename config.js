@@ -1,9 +1,9 @@
 // The only file you ever need to edit.
 window.TALK = {
   // Your Google client ID, between the quotes (it ends with .apps.googleusercontent.com).
-  CLIENT_ID: '',
+  CLIENT_ID: '157556934534-d4nfbo5j5729s4i2mut5422l3jo2tnj7.apps.googleusercontent.com',
   // The email address people can write to for help. Everyone can see it.
-  CONTACT: '',
+  CONTACT: 'ekart.kevin@gmail.com',
   MAX_PHONES: 5,
-  VERSION: '2.1'
+  VERSION: '2.4'
 };

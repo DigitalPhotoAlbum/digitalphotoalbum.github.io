@@ -6,7 +6,8 @@ window.TALK = {
   CONTACT: 'ekart.kevin@gmail.com',
   MAX_PHONES: 5,
   // For the paid version. Everything is still open for everyone.
-  FREE_STORIES: 3,
+  FREE_STORIES: 1,
+  FREE_VIDEOS: 1,
   PRICE: '$29',
-  VERSION: '3.1'
+  VERSION: '3.2'
 };

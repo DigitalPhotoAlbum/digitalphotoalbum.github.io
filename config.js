@@ -5,5 +5,8 @@ window.TALK = {
   // The email address people can write to for help. Everyone can see it.
   CONTACT: 'ekart.kevin@gmail.com',
   MAX_PHONES: 5,
-  VERSION: '2.9'
+  // For the paid version. Everything is still open for everyone.
+  FREE_STORIES: 3,
+  PRICE: '$29',
+  VERSION: '3.1'
 };

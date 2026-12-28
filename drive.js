@@ -48,7 +48,7 @@ window.makeDrive = cfg => {
     if (folder) return folder;
     const f = await list(prop('talk', 'folder'));
     if (f.length) return folder = f.sort((a, b) => a.id < b.id ? -1 : 1)[0].id;
-    const r = await call(API + '?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Photos that talk', mimeType: 'application/vnd.google-apps.folder', appProperties: { talk: 'folder' } }) });
+    const r = await call(API + '?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Digital Photo Album', mimeType: 'application/vnd.google-apps.folder', appProperties: { talk: 'folder' } }) });
     return folder = (await r.json()).id;
   };
   const all = () => list(prop('talk', '1'));

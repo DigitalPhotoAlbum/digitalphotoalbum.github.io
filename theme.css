@@ -6,3 +6,5 @@
 .brand span{font:400 33px/1.35 'Great Vibes','Segoe Script','Snell Roundhand',cursive;white-space:nowrap;padding-right:4px}
 @media(max-width:379px){.brand img{width:40px;height:40px}.brand span{font-size:28px}}
 header .brand{flex:1 0 auto}
+.brand span{font-size:min(30px,6.8vw)}
+@media(max-width:379px){.brand span{font-size:min(30px,6.8vw)}}

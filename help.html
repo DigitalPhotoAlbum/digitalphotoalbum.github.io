@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Help – Photos that talk</title>
+<title>Help – Digital Photo Album</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="logo-192.png">
 <link rel="stylesheet" href="theme.css">
@@ -26,7 +26,7 @@ main a{color:var(--link);font-weight:700;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<header><a class="brand" href="./"><img src="logo-192.png" alt=""><span>Photos that talk</span></a><button id="theme"></button><button id="lang"></button></header>
+<header><a class="brand" href="./"><img src="logo-192.png" alt=""><span>Digital Photo Album</span></a><button id="theme"></button><button id="lang"></button></header>
 <main>
 <a class="home" href="./"><span class="en">← Back to the albums</span><span class="et">← Tagasi albumite juurde</span></a>
 <h1><span class="en">Help</span><span class="et">Abi</span></h1>
@@ -43,8 +43,8 @@ main a{color:var(--link);font-weight:700;overflow-wrap:anywhere}
 <div class="et"><ol><li>Vajuta avalehel pilve nuppu.</li><li>Vajuta <b>Hiljuti kustutatud</b> ja sisesta põhivõti.</li><li>Vajuta <b>Pane tagasi</b>.</li></ol><p>Kustutatud asjad on seal vähemalt 30 päeva.</p></div></details>
 
 <details><summary><span class="en">Where is my backup?</span><span class="et">Kus on minu varukoopia?</span></summary>
-<div class="en"><p><b>Google Drive:</b> once it is connected, the album is kept in a folder called "Photos that talk" in the family's own Google Drive. Please don't move, rename or delete files in that folder. If you see "not uploaded yet", tap it.</p><p><b>Backup file:</b> tap the cloud button, then <b>Save backup file</b>. You will find it in the phone's Downloads folder, with a name that starts with <b>photos-that-talk</b>. It is a normal zip file: on a computer you can open it and see the photos and voices in folders. Keep a copy on a computer.</p><p><b>To bring a backup file back:</b> tap the cloud button, then <b>Restore from a file</b>. Nothing already on the phone is removed.</p></div>
-<div class="et"><p><b>Google Drive:</b> kui see on ühendatud, hoitakse albumit pere enda Google Drive'is kaustas "Photos that talk". Palun ära selles kaustas faile liiguta, ümber nimeta ega kustuta. Kui näed teadet "veel üles laadimata", vajuta sellele.</p><p><b>Varukoopia fail:</b> vajuta pilve nuppu ja siis <b>Salvesta varukoopia</b>. Leiad selle telefoni allalaadimiste kaustast ja selle nime alguses on <b>photos-that-talk</b>. See on tavaline zip-fail: arvutis saad selle avada ning näed kaustades fotosid ja hääli. Hoia koopiat arvutis.</p><p><b>Varukoopia tagasi toomine:</b> vajuta pilve nuppu ja siis <b>Taasta failist</b>. Telefonis juba olevat ei eemaldata.</p></div></details>
+<div class="en"><p><b>Google Drive:</b> once it is connected, the album is kept in a folder called "Digital Photo Album" in the family's own Google Drive ("Photos that talk" if you connected before the app's name changed). Please don't move, rename or delete files in that folder. If you see "not uploaded yet", tap it.</p><p><b>Backup file:</b> tap the cloud button, then <b>Save backup file</b>. You will find it in the phone's Downloads folder, with a name that starts with <b>digital-photo-album</b>. It is a normal zip file: on a computer you can open it and see the photos and voices in folders. Keep a copy on a computer.</p><p><b>To bring a backup file back:</b> tap the cloud button, then <b>Restore from a file</b>. Nothing already on the phone is removed.</p></div>
+<div class="et"><p><b>Google Drive:</b> kui see on ühendatud, hoitakse albumit pere enda Google Drive'is kaustas "Digital Photo Album" (või "Photos that talk", kui ühendasid enne nime muutmist). Palun ära selles kaustas faile liiguta, ümber nimeta ega kustuta. Kui näed teadet "veel üles laadimata", vajuta sellele.</p><p><b>Varukoopia fail:</b> vajuta pilve nuppu ja siis <b>Salvesta varukoopia</b>. Leiad selle telefoni allalaadimiste kaustast ja selle nime alguses on <b>digital-photo-album</b>. See on tavaline zip-fail: arvutis saad selle avada ning näed kaustades fotosid ja hääli. Hoia koopiat arvutis.</p><p><b>Varukoopia tagasi toomine:</b> vajuta pilve nuppu ja siis <b>Taasta failist</b>. Telefonis juba olevat ei eemaldata.</p></div></details>
 
 <details id="account"><summary><span class="en">A new Google account just for memories</span><span class="et">Uus Google'i konto ainult mälestuste jaoks</span></summary>
 <div class="en"><p>We advise making a new Google account that is used only for the album.</p><ul><li>The memories get their own Google Drive space, not shared with your other files and mail.</li><li>Relatives can use the album without seeing your personal mail.</li></ul><ol><li>Open <a href="https://accounts.google.com/signup" target="_blank" rel="noopener">Google's sign-up page</a>.</li><li>Choose a name the whole family remembers.</li><li>Add a phone number and a recovery email of an adult. A new account may get less free space without a phone number.</li><li>Write the email and password on paper and put them with your important documents.</li><li>In the app, tap the cloud button, then <b>Connect Google Drive</b>, and choose the new account.</li></ol><p><b>Use the account at least once a year.</b> Google can delete an account that nobody has used for 2 years, with everything in it. Adding something to the album through the app and uploading it uses Google Drive.</p><p><b>If the space fills up:</b> long videos take the most. Google sells more space, or you can move old videos to a computer.</p></div>
@@ -73,10 +73,10 @@ main a{color:var(--link);font-weight:700;overflow-wrap:anywhere}
 {
 let l='en';try{const s=localStorage.getItem('talk-lang');l=(s===null?/^et/.test(navigator.language):s==='1')?'et':'en'}catch{}
 talkTheme.button(document.getElementById('theme'));
-const b=document.getElementById('lang'),show=()=>{document.documentElement.lang=l;b.textContent=l==='et'?'English':'Eesti';document.title=(l==='et'?'Abi':'Help')+' – Photos that talk'};
+const b=document.getElementById('lang'),show=()=>{document.documentElement.lang=l;b.textContent=l==='et'?'English':'Eesti';document.title=(l==='et'?'Abi':'Help')+' – Digital Photo Album'};
 b.onclick=()=>{l=l==='et'?'en':'et';try{localStorage.setItem('talk-lang',l==='et'?1:0)}catch{}show()};show();
 document.getElementById('ver').textContent=TALK.VERSION;
-for(const[i,no]of[['mailEn','A contact address will be added here soon.'],['mailEt','Kontaktaadress lisatakse siia peagi.']]){const p=document.getElementById(i);if(TALK.CONTACT){const a=document.createElement('a');a.href='mailto:'+TALK.CONTACT+'?subject='+encodeURIComponent('Photos that talk '+TALK.VERSION);a.textContent=TALK.CONTACT;p.append(a)}else p.textContent=no}
+for(const[i,no]of[['mailEn','A contact address will be added here soon.'],['mailEt','Kontaktaadress lisatakse siia peagi.']]){const p=document.getElementById(i);if(TALK.CONTACT){const a=document.createElement('a');a.href='mailto:'+TALK.CONTACT+'?subject='+encodeURIComponent('Digital Photo Album '+TALK.VERSION);a.textContent=TALK.CONTACT;p.append(a)}else p.textContent=no}
 const o=location.hash&&document.getElementById(location.hash.slice(1));if(o?.tagName==='DETAILS'){o.open=true;o.scrollIntoView()}
 }
 </script>
